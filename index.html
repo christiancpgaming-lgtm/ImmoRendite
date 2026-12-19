@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImmoRendite · Renditerechner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#142545;font:15px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1160px,93%);margin:auto}
+header,section,form{background:white;border:1px solid #dfe5ef}
+nav,.row,button,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{height:74px}.brand{font-size:22px;letter-spacing:-1px;font-weight:bold}
+.brand span,em{color:#315eea;font-style:normal}
+button{background:#2755df;color:white;border:0;border-radius:10px;padding:12px 18px;font:bold 14px Arial;cursor:pointer}
+button:hover{background:#173fae}
+.hero{background:linear-gradient(112deg,#102246,#1c4093 77%,#315fd7);color:white;position:relative;overflow:hidden;padding:32px 38px;margin:26px 0 20px}
+.hero,section,form{border-radius:19px;box-shadow:0 4px 14px #18346406}
+.art{position:absolute;height:110%;right:0;bottom:0}
+.hero article{position:relative;width:68%}
+h1{font-size:clamp(29px,3vw,42px);letter-spacing:-1.6px;margin:0 0 23px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 2fr;gap:4%;border-top:1px solid #ffffff36;padding-top:21px}
+.metrics div{color:#d4e1ff;font-size:14px}
+strong{display:block;color:white;font-size:clamp(21px,2.1vw,31px);letter-spacing:-.8px;margin-top:3px}
+.layout{display:grid;grid-template-columns:34% 1fr;gap:20px;align-items:start}
+section,form{padding:24px;min-width:0}
+h2{font-size:21px;letter-spacing:-.7px;margin:0}
+h3{font-size:15px;margin:21px 0 13px;border-top:1px solid #e6ebf4;padding-top:19px}
+em{display:inline-block;margin-right:8px;font-size:12px;background:#edf2ff;padding:4px 7px;border-radius:6px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.fields label:first-child:last-child,#buy label:first-child{grid-column:1/-1}
+label{display:flex;flex-direction:column;justify-content:end;font-size:13px;color:#465775;gap:6px}
+label span{display:flex;align-items:center;padding:9px 11px;background:#f8faff;border:1px solid #d7dfed;border-radius:9px;color:#586886;white-space:nowrap}
+span:focus-within{outline:2px solid #3466ff;background:white}
+input{width:100%;min-width:0;outline:none;border:none;background:none;color:#142545;font:bold 16px Arial;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+p,footer,small{color:#586886;font-size:13px}
+p{margin:6px 0 20px}
+small{display:flex;align-items:center;gap:7px}
+small:before{content:'';width:8px;height:8px;border-radius:50%;background:#12a478;box-shadow:0 0 0 4px #e6faf4}
+#info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+#info div{border-radius:12px;background:#f2f5fc;padding:15px;color:#526383;font-size:13px}
+#info b{display:block;color:#162a50;font-size:19px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:16px 6px;border-bottom:1px solid #e6ebf4}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:#5a6b87;background:#f8faff}
+td:first-child{font-weight:bold}
+td span{display:block;color:#637492;font-size:12px;font-weight:400}
+tbody tr:hover{background:#fafbff}
+.pos{color:#007751}.neg{color:#bb3845}
+td b{display:inline-block;padding:5px 7px;border-radius:6px;background:#e6f8f1;white-space:nowrap}
+td b.neg{background:#fff0ef}
+aside{min-width:0;position:sticky;top:15px}
+footer{padding:16px 6px 24px}
+section p:last-child{margin:18px 0 0}
+#err{color:#a62339}
+@media(max-width:1080px){.layout{grid-template-columns:1fr}aside{position:static}.fields{grid-template-columns:repeat(3,1fr)}#buy label:first-child{grid-column:auto}.art{right:-55px}}
+@media(max-width:760px){
+.art{width:140px;height:auto;top:-9px;right:-16px;opacity:.7}.hero article{width:100%}.hero,section,form{padding:17px}.hero{margin:15px 0}h1{font-size:25px;max-width:65%;line-height:1.13;min-height:53px;margin-bottom:13px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:14px}.metrics div{font-size:12px}.metrics div:last-child{grid-column:1/-1}
+.fields{grid-template-columns:1fr 1fr}#buy label:first-child{grid-column:1/-1}
+nav{height:62px}.brand{font-size:18px;gap:6px}button{font-size:13px;padding:10px}button span{display:none}
+#info{display:block}#info div{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;padding:10px}#info b{font-size:15px;margin:0}
+table,tbody,tr,td{display:block}thead{display:none}tr{margin-top:17px}td{display:flex;justify-content:space-between;align-items:center;padding:7px}td:first-child{background:#edf2ff;border-radius:7px}td:not(:first-child):before{content:attr(data-label);color:#516180;font-size:13px}
+h2{font-size:18px}}
+@media print{body{background:white;font-size:12px;print-color-adjust:exact}button,.art{display:none}.hero{padding:12px;margin:6px 0}.hero article{width:100%}.layout{display:block}.fields{grid-template-columns:repeat(5,1fr)}#buy label:first-child,.fields label:first-child:last-child{grid-column:auto}section,form{padding:10px}h3{margin:5px;padding:3px}aside{position:static}td,th{padding:6px}nav{height:40px}section{break-inside:avoid}}
+.brand svg,button svg,small:before{margin-right:5px}button span{margin-left:4px}.brand,button,small{gap:0}td{white-space:nowrap} @media screen and (min-width:1081px) and (max-width:1180px){td{font-size:12px;padding:13px 3px}} </style>
+<header><nav><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#2857e5"/><path d="M7 27V15L18 7l11 8v12M13 27v-7m5 7V16m5 11V12" stroke="white" fill="none" stroke-width="2.5"/></svg><div>Immo<span>Rendite</span></div></div>
+<button onclick="print()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>PDF<span>speichern</span></button></nav></header>
+<main><div class="hero">
+<svg class="art" viewBox="0 0 370 250" aria-hidden="true">
+<defs>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" opacity=".14"/></pattern>
+<g id="floor" stroke="#c6dfff" stroke-width=".8">
+<path fill="#5688ed" d="M66 0l100 30v45L66 45Z"/><path fill="#163a89" d="M166 30l126-51v45L166 75Z"/>
+<path fill="#173877" d="M77 12l18 5v27l-18-5zM105 20l18 5v27l-18-5zM133 28l21 6v27l-21-6z"/>
+<path fill="#80b5ff" d="M178 33l26-11v27l-26 11zM215 18l26-11v27l-26 11zM252 3l26-11v27l-26 11z"/>
+<path fill="#c6e1ff" d="M165 69l133-54 9 3-133 55-9-3z"/><path fill="#254eaf" d="M174 73l133-55v6L174 79Z"/>
+<path fill="none" d="M174 73V58l133-55v15M210 58V43M248 42V27M286 27V12"/>
+</g></defs>
+<path fill="url(#grid)" d="M0 0h370v250H0z"/>
+<circle cx="221" cy="134" r="115" stroke="#ffffff44" fill="#ffffff0a"/>
+<g transform="translate(9 0)"><use href="#floor" y="185"/><use href="#floor" y="140"/><use href="#floor" y="95"/><use href="#floor" y="50"/>
+<path fill="#bddaff" stroke="white" d="M66 50L192 0l100 29-126 51Z"/><path fill="#658ee1" stroke="white" d="M85 49l107-42 80 23-106 43Z"/>
+<path stroke="#cee5ff" fill="none" d="M0 212l66 18m226-21 73-30M66 15v235M166 52v200M292 4v246" opacity=".6"/></g></svg>
+<article><h1>Deine Immobilienrendite</h1><div class="metrics" aria-live="polite">
+<div>Bruttorendite<strong id="gross"></strong></div><div>Nettorendite<strong id="net"></strong></div><div>Cashflow / Monat · 0 % EK, 2 % Tilgung<strong id="flow"></strong></div></div></article></div>
+<div class="layout"><form onsubmit="return false"><h2>Deine Eingaben</h2>
+<h3><em>01</em>Objekt & Kaufkosten</h3><div class="fields" id="buy"></div>
+<h3><em>02</em>Miete & laufende Kosten</h3><div class="fields" id="costs"></div>
+<h3><em>03</em>Finanzierung</h3><div class="fields" id="loan"></div></form>
+<aside><section><div class="row"><h2>Finanzierung im Vergleich</h2><small>Live</small></div>
+<p>Alle Raten und Cashflows pro Monat, vor Steuern.</p>
+<div id="err" role="alert"></div><div id="output"><div id="info"></div>
+<table><thead><tr><th>Eigenkapital<br>Tilgung</th><th>Eigenmittel</th><th>Kreditrate</th><th>Cashflow<br>aktuell</th><th>Cashflow<br>Zielmiete</th><th>Break-even<br>Kaufpreis</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Die Eigenmittel enthalten die Kaufnebenkosten. Der Break-even-Kaufpreis zeigt, bei welchem Kaufpreis die aktuelle Miete die laufenden Kosten und die Kreditrate deckt.</p></div></section>
+<footer>Alle Daten bleiben in deinem Browser. Die voreingestellten Werte sind Beispiele. Wertsteigerungen und Steuern auf Mieteinnahmen sind nicht berücksichtigt. Keine Anlageberatung.</footer></aside></div></main>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const groups={
+ buy:[['price','Kaufpreis',100000,'€'],['area','Wohnfläche',60,'m²'],['tax','Grunderwerbsteuer',6.5],['notary','Notar & Grundbuch',2],['broker','Makler',0]],
+ costs:[['rent','Kaltmiete aktuell',650,'€/Monat'],['market','Zielkaltmiete',700,'€/Monat'],['house','Hausgeld gesamt',220,'€/Monat'],['recover','Davon umlagefähig',150,'€/Monat'],['reserve','Private Rücklage',2,'€/m² mtl.'],['vacancy','Mietausfall',2]],
+ loan:[['interest','Sollzins pro Jahr',5]]
+};
+for(const [group,fields] of Object.entries(groups)){
+ for(const [id,title,value,unit='%'] of fields){
+  $(group).insertAdjacentHTML('beforeend',`<label>${title}<span><input id="${id}" type="number" step="any" min="0" value="${value}" required>${unit}</span></label>`);
+ }
+}
+const euro=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const pct=n=>n.toFixed(2).replace('.',',')+' %';
+const badge=n=>`<b class="${n<0?'neg':'pos'}">${euro(n)}</b>`;
+function update(){
+ const values=Object.fromEntries([...document.querySelectorAll('input')].map(i=>[i.id,i.valueAsNumber]));
+ try{
+  const r=calculate(values);
+  $('err').textContent='';
+  $('output').hidden=false;
+  $('gross').textContent=pct(r.gross);
+  $('net').textContent=pct(r.net);
+  const flow=r.scenarios[0].flow;
+  $('flow').textContent=euro(flow);
+  $('flow').style.color=flow<0?'#ffbfac':'#82f6cd';
+  $('info').innerHTML=[['Kaufnebenkosten',r.fees],['Gesamtinvestition',r.total],['Rücklage / Monat',r.reserve]].map(([label,n])=>`<div>${label}<b>${euro(n)}</b></div>`).join('');
+  $('rows').innerHTML=r.scenarios.map(s=>`<tr>
+   <td>${s.equity} % EK<span>${String(s.tilgung).replace('.',',')} % Tilgung</span></td>
+   <td data-label="Eigenmittel">${euro(s.cash)}</td>
+   <td data-label="Kreditrate">${euro(s.payment)}</td>
+   <td data-label="Cashflow aktuell">${badge(s.flow)}</td>
+   <td data-label="Cashflow Zielmiete">${badge(s.marketFlow)}</td>
+   <td data-label="Break-even-Kaufpreis">${s.breakEven===null?'–':euro(s.breakEven)}</td></tr>`).join('');
+ }catch(e){
+  $('err').textContent=e.message;
+  $('output').hidden=true;
+  for(const id of ['gross','net','flow']) $(id).textContent='–';
+ }
+}
+document.querySelector('form').addEventListener('input',update);
+update();
+</script></html>
